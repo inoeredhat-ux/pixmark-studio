@@ -24,14 +24,16 @@ EXIF orientation is applied to every photo, so portrait phone shots come out upr
 
 ## Built-in brand logos
 
-The app ships with two logos in `src/assets/brand/`. Both are bundled and cached, so they work offline and need no upload.
+The app ships with four logos in `src/assets/brand/`. Both are bundled and cached, so they work offline and need no upload.
 
 | Logo | Asset id | Used for |
 | --- | --- | --- |
 | **Inilah.com** (`inilah.png`) | `brand-inilah` | **The default watermark.** New users start with it bottom-right at 24% width, 90% opacity, with a soft shadow. |
+| **Inilah Infografis** (`inilah-infografis.png`) | `brand-inilah-infografis` | One tap under *Layers → Brand logos*. Full colour, so no shadow by default. The source file is only 255 px wide; replace it with a larger version for sharp results on big photos. |
+| **Inilah Review** (`inilah-review.png`) | `brand-inilah-review` | One tap under *Layers → Brand logos*. 30% width, because the logo is wide. |
 | **Suara Dari Rimba** (`suara-dari-rimba.png`) | `brand-suara-dari-rimba` | One tap under *Layers → Brand logos*. |
 
-The logos are white, so logo layers offer a **shadow** (on by default for brand logos) and **Recolour logo** (white, black, navy, red or any colour) for bright photos.
+The white logos get a **shadow** by default. Every logo layer also offers **Recolour logo** (white, black, navy, red or any colour) for bright photos.
 
 Ready-made presets, which are also added to existing installs:
 
@@ -40,6 +42,8 @@ Ready-made presets, which are also added to existing installs:
 - Inilah.com — Anti-copy (repeating)
 - Suara Dari Rimba — Logo
 - Suara Dari Rimba — Anti-copy (repeating)
+- Inilah Infografis — Logo
+- Inilah Review — Logo
 
 To replace a logo:
 

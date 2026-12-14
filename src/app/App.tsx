@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { DialogHost, Toasts } from '../components/overlays';
-import { buildBrandPresets } from '../features/brand/brand';
+import { buildBrandPresets, buildBrandPresetsV2 } from '../features/brand/brand';
 import { ensureBrandAssets } from '../features/brand/brandLogos';
 import { buildSamplePresets } from '../features/presets/samplePresets';
 import { pruneAssets, seedPresetsOnce } from '../services/repositories';
@@ -54,6 +54,7 @@ async function bootstrap() {
     await seedPresetsOnce(async () => ({ presets: buildSamplePresets(), assets: [] }));
     // Separate key so installs from before the brand logos also get these presets.
     await seedPresetsOnce(async () => ({ presets: buildBrandPresets(), assets: [] }), 'seeded-brand-v1');
+    await seedPresetsOnce(async () => ({ presets: buildBrandPresetsV2(), assets: [] }), 'seeded-brand-v2');
   } catch {
     /* storage unavailable; app still works without presets (brand logos load from the bundle) */
   }

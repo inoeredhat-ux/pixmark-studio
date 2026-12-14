@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { closeDb, DB_NAME } from '../src/database/db';
 import { createLogoLayer } from '../src/image-engine/defaults';
 import { buildSamplePresets } from '../src/features/presets/samplePresets';
-import { BRAND, buildBrandPresets, defaultBrandLayers } from '../src/features/brand/brand';
+import { BRAND, BRAND_LIST, brandLogoLayer, buildBrandPresets, buildBrandPresetsV2, defaultBrandLayers } from '../src/features/brand/brand';
 import {
   DEFAULT_SETTINGS,
   clearRecents,
@@ -91,6 +91,27 @@ describe('IndexedDB persistence', () => {
     expect(all.length).toBe(before + buildBrandPresets().length);
     const logoIds = all.flatMap((p) => p.data.layers ?? []).filter((l) => l.type === 'logo').map((l) => (l as { assetId: string }).assetId);
     expect(new Set(logoIds)).toEqual(new Set([BRAND.inilah.id, BRAND.rimba.id]));
+  });
+
+  it('installs that already have the first brand presets also get Infografis and Review', async () => {
+    await seedPresetsOnce(async () => ({ presets: buildBrandPresets(), assets: [] }), 'seeded-brand-v1');
+    const v2 = async () => ({ presets: buildBrandPresetsV2(), assets: [] });
+    expect(await seedPresetsOnce(v2, 'seeded-brand-v2')).toBe(true);
+    expect(await seedPresetsOnce(v2, 'seeded-brand-v2')).toBe(false);
+    const names = (await listPresets()).map((p) => p.name);
+    expect(names).toContain('Inilah Infografis — Logo');
+    expect(names).toContain('Inilah Review — Logo');
+    expect(names.length).toBe(buildBrandPresets().length + buildBrandPresetsV2().length);
+  });
+
+  it('every bundled logo has a brand layer with its own size; colour logos skip the shadow', () => {
+    expect(BRAND_LIST.map((b) => b.id)).toEqual([BRAND.inilah.id, BRAND.infografis.id, BRAND.review.id, BRAND.rimba.id]);
+    const info = brandLogoLayer(BRAND.infografis.id);
+    expect(info).toMatchObject({ name: 'Inilah Infografis', size: 22, opacity: 100 });
+    expect(info.shadow?.enabled).toBe(false);
+    const review = brandLogoLayer(BRAND.review.id);
+    expect(review).toMatchObject({ name: 'Inilah Review', size: 30, opacity: 90 });
+    expect(review.shadow?.enabled).toBe(true);
   });
 
   it('the default watermark is the Inilah.com logo, bottom-right, with a shadow', () => {

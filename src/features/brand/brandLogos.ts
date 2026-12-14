@@ -1,3 +1,5 @@
+import infografisUrl from '../../assets/brand/inilah-infografis.png';
+import reviewUrl from '../../assets/brand/inilah-review.png';
 import inilahUrl from '../../assets/brand/inilah.png';
 import rimbaUrl from '../../assets/brand/suara-dari-rimba.png';
 import { getAsset, putAsset } from '../../services/repositories';
@@ -8,6 +10,8 @@ import { BRAND, BRAND_LIST, isBrandAssetId } from './brand';
 const URLS: Record<string, string> = {
   [BRAND.inilah.id]: inilahUrl,
   [BRAND.rimba.id]: rimbaUrl,
+  [BRAND.infografis.id]: infografisUrl,
+  [BRAND.review.id]: reviewUrl,
 };
 
 export const brandLogoUrl = (id: string): string | undefined => URLS[id];
@@ -36,7 +40,7 @@ export async function loadBrandAsset(id: string): Promise<AssetRecord | undefine
 }
 
 /**
- * Make sure both brand logos are in the local asset store, so presets, recent
+ * Make sure every brand logo is in the local asset store, so presets, recent
  * projects and preset export can use them like any imported logo. A logo is
  * refreshed when a new app version ships a different file.
  */

@@ -2,7 +2,7 @@ import { loadImage } from '@napi-rs/canvas';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BRAND, defaultBrandLayers } from '../src/features/brand/brand';
+import { BRAND, BRAND_LIST, defaultBrandLayers } from '../src/features/brand/brand';
 import { createLogoLayer, createTextLayer, defaultTile } from '../src/image-engine/defaults';
 import type { Anchor, AssetMap, Ctx2D, Drawable, EngineCanvas } from '../src/image-engine/types';
 import {
@@ -271,7 +271,7 @@ describe('bundled brand logos', () => {
   const file = (name: string) => readFileSync(join(__dirname, '..', 'src', 'assets', 'brand', name));
   const opts = { createCanvas: (w: number, h: number) => canvas(w, h) as unknown as EngineCanvas };
 
-  it.each([BRAND.inilah, BRAND.rimba])('$name logo is a trimmed transparent PNG', async (b) => {
+  it.each([...BRAND_LIST])('$name logo is a trimmed transparent PNG', async (b) => {
     const img = await loadImage(file(b.file));
     const c = canvas(img.width, img.height);
     const ctx = c.getContext('2d');
