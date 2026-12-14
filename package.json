@@ -1,0 +1,45 @@
+{
+  "name": "pixmark-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PixMark Studio — Professional Photo Editing. Anywhere. Offline.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:offline": "vitest run tests/offline.test.ts",
+    "test:all": "npm run build && vitest run",
+    "build:gh": "powershell -NoProfile -Command \"$env:BASE_PATH='/pixmark-studio/'; npm run build\"",
+    "deploy:gh": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-gh-pages.ps1",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-core": "^7.4.1",
+    "workbox-precaching": "^7.4.1",
+    "workbox-routing": "^7.4.1",
+    "workbox-strategies": "^7.4.1",
+    "workbox-window": "^7.4.1"
+  }
+}

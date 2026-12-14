@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+
+# Local tooling / editor state
+.claude/
+.vscode/
+.idea/
+*.log
+*.tmp.mjs
+.DS_Store
+Thumbs.db
+
+# Environment files (none are needed; never commit them)
+.env
+.env.*
